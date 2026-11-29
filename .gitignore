@@ -1,0 +1,24 @@
+# Environment & Secrets
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# Logs & Databases
+*.log
+npm-debug.log*
+*.sqlite
+*.db
+
+# OS Generated Files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editors & IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+
