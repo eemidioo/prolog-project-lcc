@@ -1,15 +1,15 @@
 % cursos.pl.
 
 % areas do curso.
-:- consult('areas').
+:- ensure_loaded('areas').
 
 
 % cursos.
 % Inclua mais cursos aqui.
-curso(cienc_comp, 	"Ciência da Computacao").
+curso(cienc_comp, 	"Ciência da Computação").
 curso(desg_gr, 		"Design Gráfico").
 curso(eng_amb, 		"Engenharia Ambiental").
-curso(eng_cvl, 		"Engenharia Cívil").
+curso(eng_cvl, 		"Engenharia Civil").
 curso(turismo, 		"Turismo").
 
 curso_area(cienc_comp, matematica).
@@ -32,4 +32,17 @@ curso_area(eng_cvl, matematica).
 curso_area(turismo, ingles).
 curso_area(turismo, humanas).
 curso_area(turismo, geografia).
+
+% Conhecimentos previos exigidos por cada curso.
+% Um curso so e recomendado como "forte" se o usuario possuir todas estas areas.
+requisito(cienc_comp, matematica).
+requisito(cienc_comp, tecnologia).
+
+requisito(desg_gr, artes).
+
+requisito(eng_amb, biologia).
+
+requisito(eng_cvl, matematica).
+
+requisito(turismo, ingles).
 

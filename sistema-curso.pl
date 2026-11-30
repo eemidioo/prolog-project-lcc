@@ -7,6 +7,7 @@
 	
 main :-	
 	mostrar_cursos(gabriel),
+	mostrar_cursos(ana),
 	mostrar_cursos(emidio),
 	cadastrar_usuario(Usuario),
 	mostrar_cursos(Usuario).
