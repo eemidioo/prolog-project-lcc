@@ -1,6 +1,14 @@
-:- consult('src/usuarios').
-:- consult('src/regras').
-:- consult('src/cursos').
+% sistema-curso.pl
 
-cursos_recomendados(emidio, A),cursos_recomendados(allanyo, B).
-num_cursos_recomendados(emidio, C),num_cursos_recomendados(allanyo, D).
+:- ensure_loaded('src/areas').
+:- ensure_loaded('src/usuarios').
+:- ensure_loaded('src/regras').
+:- ensure_loaded('src/cursos').
+	
+main :-	
+	mostrar_cursos(gabriel),
+	mostrar_cursos(emidio),
+	cadastrar_usuario(Usuario),
+	mostrar_cursos(Usuario).
+	
+:- initialization(main). 

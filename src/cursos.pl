@@ -1,15 +1,16 @@
-% cursos.pl
+% cursos.pl.
 
-% areas do curso
+% areas do curso.
 :- consult('areas').
 
 
-% cursos
-curso(cienc_comp, "Ciencia da Computacao").
-curso(desg_gr, "Design Gráfico").
-curso(eng_amb, "Engenharia Ambiental").
-curso(eng_cvl, "Engenharia Civil").
-curso(turismo, "Turismo").
+% cursos.
+% Inclua mais cursos aqui.
+curso(cienc_comp, 	"Ciência da Computacao").
+curso(desg_gr, 		"Design Gráfico").
+curso(eng_amb, 		"Engenharia Ambiental").
+curso(eng_cvl, 		"Engenharia Cívil").
+curso(turismo, 		"Turismo").
 
 curso_area(cienc_comp, matematica).
 curso_area(cienc_comp, ciencias).

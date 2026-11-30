@@ -1,4 +1,4 @@
-% areas.pl
+% areas.pl.
 
 area(matematica).
 area(saude).
