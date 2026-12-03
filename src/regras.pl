@@ -66,7 +66,7 @@ melhores_cursos(Usuario, Cursos) :-
             ( recomendar(Usuario, Curso),
               pontuacao(Usuario, Curso, Pontos) ),
             Pares),
-    sort(0, @>=, Pares, Ordenados),
+    sort(0, @>=,Pares, Ordenados),
     pairs_values(Ordenados, Cursos).
 
 % ---------------------------------------------------------------------------
@@ -90,23 +90,21 @@ num_cursos_recomendados(Usuario, Curso, N) :-
 % Mostra as recomendacoes de um usuario, com pontuacao e lacunas.
 mostrar_cursos(Usuario) :-
     format("Usuario ~w:~n", [Usuario]),
-    findall(Pontos-Curso,
-            ( recomendar(Usuario, Curso),
-              pontuacao(Usuario, Curso, Pontos) ),
-            Pares),
-    sort(0, @>=, Pares, Ordenados),
-    (   Ordenados = [] -> writeln("  nenhum curso recomendado");   
-		forall(member(Pontos-Curso, Ordenados),
-            ( curso(Curso, Nome),
-                format("  - ~w (pontuacao ~w)~n", [Nome, Pontos]) ))
+    findall(Pontos-Curso, (recomendar(Usuario, Curso),pontuacao(Usuario, Curso, Pontos) ), Pares),
+    sort(0, @>=,Pares, Ordenados),
+    (   Ordenados = [] -> 
+			writeln("  nenhum curso recomendado");   
+			forall(member(Pontos-Curso, Ordenados),
+				(curso(Curso, Nome),
+				format("  - ~w (pontuacao ~w)~n", [Nome, Pontos]) ))
     ),
     findall(Curso-Lacunas,
             ( recomendar_com_lacunas(Usuario, Curso),
               lacunas(Usuario, Curso, Lacunas) ),
             Candidatos),
     sort(Candidatos, CandidatosOrdenados),
-    (   CandidatosOrdenados = [] -> true
-    ;   writeln("  Cursos de interesse que exigem conhecimentos previos:"),
+    writeln("  Cursos de interesse que exigem conhecimentos previos:"),
+    (   CandidatosOrdenados = [] -> true;
         forall(member(Curso-Lacunas, CandidatosOrdenados),
                ( curso(Curso, Nome),
                  format("  - ~w (faltam: ~w)~n", [Nome, Lacunas]) ))
@@ -144,7 +142,10 @@ cadastrar_usuario(Nome) :-
     atom_string(Nome, Str),
     (   usuario(Nome) -> true ; assertz(usuario(Nome)) ),
     writeln("Areas disponiveis:"),
-    forall(area(A), format("  - ~w~n", [A])),
+    findall(A, area(A), Areas),
+    sort(Areas, AreasOrdenadas),
+    forall(member(A, AreasOrdenadas), format("- ~w~n", [A])),
+	
     ler_linha("Digite suas areas de interesse, separadas por virgula: ", Interesses),
     split_string(Interesses, ",", " ", PartesInteresse),
     forall(member(P, PartesInteresse), registrar_interesse(Nome, P)),
