@@ -25,6 +25,7 @@ curso_area(eng_amb, engenharia).
 curso_area(eng_amb, biologia).
 curso_area(eng_amb, tecnologia).
 curso_area(eng_amb, ambiental).
+curso_area(eng_amb, agricultura).
 
 curso_area(eng_cvl, engenharia).
 curso_area(eng_cvl, matematica).
@@ -41,8 +42,10 @@ requisito(cienc_comp, tecnologia).
 requisito(desg_gr, artes).
 
 requisito(eng_amb, biologia).
+requisito(eng_amb, agricultura).
 
 requisito(eng_cvl, matematica).
 
 requisito(turismo, ingles).
+requisito(turismo, geografia).
 

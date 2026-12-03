@@ -38,7 +38,7 @@ recomendar(Usuario, Curso) :-
     afinidade(Usuario, Curso, N),
     N > 0,
     atende_requisitos(Usuario, Curso).
-
+ 
 % recomendar_com_lacunas(Usuario, Curso): o usuario tem interesse no curso, mas
 % ainda precisa adquirir algum conhecimento previo. Serve para sugerir o curso
 % junto com o que deve ser estudado antes.
@@ -95,11 +95,10 @@ mostrar_cursos(Usuario) :-
               pontuacao(Usuario, Curso, Pontos) ),
             Pares),
     sort(0, @>=, Pares, Ordenados),
-    (   Ordenados = [] ->
-        writeln("  nenhum curso recomendado")
-    ;   forall(member(Pontos-Curso, Ordenados),
-               ( curso(Curso, Nome),
-                 format("  - ~w (pontuacao ~w)~n", [Nome, Pontos]) ))
+    (   Ordenados = [] -> writeln("  nenhum curso recomendado");   
+		forall(member(Pontos-Curso, Ordenados),
+            ( curso(Curso, Nome),
+                format("  - ~w (pontuacao ~w)~n", [Nome, Pontos]) ))
     ),
     findall(Curso-Lacunas,
             ( recomendar_com_lacunas(Usuario, Curso),
@@ -127,12 +126,9 @@ registrar_area(_, _, "") :- !.
 registrar_area(Relacao, Usuario, Texto) :-
     atom_string(Area, Texto),
     Classe =.. [Relacao, Usuario, Area],
-    (   \+ area(Area) ->
-        format("  Area '~w' nao existe, ignorada.~n", [Area])
-    ;   call(Classe) ->
-        true
-    ;   assertz(Classe)
-    ).
+    (   \+ area(Area) ->  format("  Area '~w' nao existe, ignorada.~n", [Area]);   
+			call(Classe) ->   true;   
+			assertz(Classe)).
 
 registrar_interesse(Usuario, Texto) :-
     registrar_area(interesse, Usuario, Texto).

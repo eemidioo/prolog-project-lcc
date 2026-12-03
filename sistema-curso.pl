@@ -6,10 +6,11 @@
 :- ensure_loaded('src/cursos').
 	
 main :-	
-	mostrar_cursos(gabriel),
-	mostrar_cursos(ana),
-	mostrar_cursos(emidio),
+	% mostrar_cursos(gabriel),
+	% mostrar_cursos(ana),
+	% mostrar_cursos(emidio),
+	writeln("------ Sistema de recomendação de curso ------"),
 	cadastrar_usuario(Usuario),
 	mostrar_cursos(Usuario).
 	
-:- initialization(main). 
+:- initialization(main).
